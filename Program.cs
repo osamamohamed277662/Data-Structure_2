@@ -22,8 +22,11 @@ class Program
     {
         List<int> numbers = new List<int> { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
 
-        int[] ListToArray = numbers.ToArray();
-        Console.WriteLine("Array Element : " + string.Join(" , ", ListToArray));
+        int[] numbersArray = new int[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+
+        List<int> NumbersList = new List<int>(numbersArray);
+
+        Console.WriteLine("List Element: " + string.Join(" , ", NumbersList));
 
         Console.ReadKey();
 
