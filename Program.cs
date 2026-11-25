@@ -20,15 +20,17 @@ class Program
 
     static void Main(string[] args)
     {
-        List<int> numbers = new List<int> { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+        List<int> numbers = new List<int> { 1, 2, 3, 4, 5 };
+        bool exists = numbers.Exists(n => n > 3); // Returns true because there is at least one element greater than 3
+        bool listany = numbers.Any(n => n > 3);
+        Console.WriteLine(listany);
 
-        int[] numbersArray = new int[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+        Console.WriteLine(exists);
 
-        List<int> NumbersList = new List<int>(numbersArray);
-
-        Console.WriteLine("List Element: " + string.Join(" , ", NumbersList));
+        int[] Arrnumbers = { 1, 2, 3, 4, 5 };
+        bool any = Arrnumbers.Any(n => n > 3); // Returns true because there is at least one element greater than 3
+        Console.WriteLine(any);
 
         Console.ReadKey();
-
     }
 }
