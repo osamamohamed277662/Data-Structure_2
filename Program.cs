@@ -17,6 +17,8 @@ class Program
         //fruitBasket.Add("Banana", 5);
         fruitBasket.Add("Orange", 12);
 
+
+        Console.WriteLine($"Apple Before Change From 5 to 10 is : {fruitBasket["Apple"]}");
         fruitBasket["Apple"] = 10;
 
         Console.WriteLine("\n Dictionary Content :");
@@ -36,6 +38,25 @@ class Program
         {
             Console.WriteLine($"Fruit: {item.Key}, Quantity: {item.Value}");
         }
+
+        if (fruitBasket.TryGetValue("Apple", out int appleQuantity)) 
+        {
+            Console.WriteLine($"\nApple Quantity {appleQuantity}");
+        }
+        else
+        {
+            Console.WriteLine("Apple Not Found ");
+        }
+
+        if (fruitBasket.TryGetValue("Binnaple", out int BinappleQuantity))
+        {
+            Console.WriteLine($"\nApple Quantity {BinappleQuantity}");
+        }
+        else
+        {
+            Console.WriteLine("Binapple Not Found ");
+        }
+
 
         Console.ReadKey();
     }
