@@ -11,21 +11,14 @@ class Program
 
     static void Main(string[] args)
     {
+        int[] array = new int[] { 1, 2, 2, 3, 4, 4, 5 };
 
-        HashSet<string> fruits = new HashSet<string> { "Apple", "Banana", "Cherry" };
-        Console.WriteLine("Hashset item count " + fruits.Count.ToString());
+        HashSet<int> UniqueNumbers = new HashSet<int>(array);
 
-        fruits.Remove("Banana");
-        Console.WriteLine("Hashset item count After Removing Banana =" + fruits.Count.ToString());
-
-        foreach (var item in fruits)
+        foreach (var number in UniqueNumbers)
         {
-            Console.WriteLine(item);
+            Console.WriteLine(number);
         }
-
-        fruits.Clear();
-        Console.WriteLine("Hashset item count After Clear = " + fruits.Count.ToString());
-
 
         Console.ReadKey();
     }
