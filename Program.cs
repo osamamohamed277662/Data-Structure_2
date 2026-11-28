@@ -12,40 +12,20 @@ class Program
     static void Main(string[] args)
     {
 
-        Dictionary<string, string> fruitsCategory = new Dictionary<string, string>
+        HashSet<string> fruits = new HashSet<string>();
+        fruits.Add("Apple");
+        fruits.Add("Banana");
+        fruits.Add("Cherry");
+
+
+        // Trying to add a duplicate element
+        fruits.Add("Apple"); // This will not be added
+        fruits.Add("Apple"); 
+        fruits.Add("Apple");
+
+        foreach (var item in fruits)
         {
-            { "Apple", "Tree" },
-            { "Banana", "Herb" },
-            { "Cherry", "Tree" },
-            { "Strawberry", "Bush" },
-            { "Raspberry", "Bush" }
-        };
-
-        var groupedFruits = fruitsCategory.GroupBy(kpv => kpv.Value);
-
-        foreach (var group in groupedFruits)
-        {
-            Console.WriteLine($"Category Key :{ group.Key}.");
-            foreach (var Fruit in group)
-            {
-                Console.WriteLine($" - {Fruit.Key}.");
-
-            }
-        }
-
-        Dictionary<string, int> fruitBasket = new Dictionary<string, int>
-        {
-            {"Apple",5 },
-            {"Banana",2 },
-            {"Orange",7 }
-        };
-
-        var SortedFilteredfruit = fruitBasket.Where(kpv => kpv.Value > 3).OrderBy(kpv => kpv.Key).
-            Select(kpv => new { kpv.Key, kpv.Value });
-        Console.WriteLine("\nSorted and Filtered Fruits:");
-        foreach (var fruit in SortedFilteredfruit)
-        {
-            Console.WriteLine($"Fruit: {fruit.Key}, Quantity: {fruit.Value}");
+            Console.WriteLine(item);
         }
 
         Console.ReadKey();
