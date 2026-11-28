@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -10,23 +11,30 @@ class Program
 
     static void Main(string[] args)
     {
+        Dictionary<string, int> fruitBasket = new Dictionary<string, int>();
+        fruitBasket.Add("Apple", 5);
+        fruitBasket.Add("Banana", 2);
+        //fruitBasket.Add("Banana", 5);
+        fruitBasket.Add("Orange", 12);
 
-        Hashtable hashtable = new Hashtable();
-        hashtable.Add("Key1", "value1");
-        hashtable.Add("Key2", "value2");
-        hashtable.Add("Key3", "value3");
+        fruitBasket["Apple"] = 10;
 
-        Console.WriteLine($"Accessing Key 1: {hashtable["Key1"]}");
+        Console.WriteLine("\n Dictionary Content :");
 
-        hashtable["Key1"] = "NewValue1";
-
-        hashtable.Remove("Key2");
-
-        Console.WriteLine("\n Current Hashtable content:");
-
-        foreach (DictionaryEntry entry in hashtable)
+        foreach (KeyValuePair<string, int> item in fruitBasket)     
         {
-            Console.WriteLine($"Key:- {entry.Key} , value {entry.Value}");
+
+            Console.WriteLine($"Fruit: {item.Key}, Quantity: {item.Value}");
+
+        }
+
+
+        fruitBasket.Remove("Banana");
+        Console.WriteLine("\n Dictionary Content After Removing Banana:");
+
+        foreach (KeyValuePair<string,int> item in fruitBasket)
+        {
+            Console.WriteLine($"Fruit: {item.Key}, Quantity: {item.Value}");
         }
 
         Console.ReadKey();
