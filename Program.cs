@@ -11,6 +11,28 @@ class Program
 
     static void Main(string[] args)
     {
+
+        Dictionary<string, string> fruitsCategory = new Dictionary<string, string>
+        {
+            { "Apple", "Tree" },
+            { "Banana", "Herb" },
+            { "Cherry", "Tree" },
+            { "Strawberry", "Bush" },
+            { "Raspberry", "Bush" }
+        };
+
+        var groupedFruits = fruitsCategory.GroupBy(kpv => kpv.Value);
+
+        foreach (var group in groupedFruits)
+        {
+            Console.WriteLine($"Category Key :{ group.Key}.");
+            foreach (var Fruit in group)
+            {
+                Console.WriteLine($" - {Fruit.Key}.");
+
+            }
+        }
+
         Dictionary<string, int> fruitBasket = new Dictionary<string, int>
         {
             {"Apple",5 },
@@ -18,64 +40,13 @@ class Program
             {"Orange",7 }
         };
 
-        foreach (var item in fruitBasket)
+        var SortedFilteredfruit = fruitBasket.Where(kpv => kpv.Value > 3).OrderBy(kpv => kpv.Key).
+            Select(kpv => new { kpv.Key, kpv.Value });
+        Console.WriteLine("\nSorted and Filtered Fruits:");
+        foreach (var fruit in SortedFilteredfruit)
         {
-            Console.WriteLine($"fruit: {item.Key}, Quantity : {item.Value}");
-
+            Console.WriteLine($"Fruit: {fruit.Key}, Quantity: {fruit.Value}");
         }
-
-        var fruitInfo = fruitBasket.Select(kpv => new { kpv.Key, kpv.Value });
-        var fruitInfo2 = fruitBasket.Select(kpv =>  kpv.Key);
-        Console.WriteLine("\n Selected Fruit Key \"Only\" ");
-
-        foreach (var item in fruitInfo2)
-        {
-            Console.WriteLine($"fruit: {item}");
-        }
-
-        var FilterFruit = fruitBasket.Where(kpv => kpv.Value > 3);
-        Console.WriteLine("\n Filtered Item > 3");
-        foreach (var item in FilterFruit)
-        {
-            Console.WriteLine($"fruit: {item.Key}, Quantity : {item.Value}");
-        }
-
-        var SortedByQuantity = fruitBasket.OrderBy(kpv => kpv.Value);
-        Console.WriteLine("\n Order By Quantity");
-        foreach (var item in SortedByQuantity)
-        {
-            Console.WriteLine($"fruit: {item.Key}, Quantity : {item.Value}");
-
-        }
-
-        var SortedByQuantityDes = fruitBasket.OrderByDescending(kpv => kpv.Value);
-        Console.WriteLine("\n Order By Quantity Descending");
-        foreach (var item in SortedByQuantityDes)
-        {
-            Console.WriteLine($"fruit: {item.Key}, Quantity : {item.Value}");
-
-        }
-
-
-        int TotalQuantitySum = fruitBasket.Sum(kpv => kpv.Value);
-        Console.WriteLine($"\nTotal Quantity : {TotalQuantitySum}");
-
-        int MinQuantity = fruitBasket.Min(kpv => kpv.Value);
-        Console.WriteLine($"\n Min Quantity : {MinQuantity}");
-
-
-
-        int GetQuantity(KeyValuePair<string, int> kpv)
-        {
-            return kpv.Value;
-        }
-
-        int MaxQuantity = fruitBasket.Max(GetQuantity);
-        Console.WriteLine($"\n Max Quantity : {MaxQuantity}");
-
-        double AverageQuantity = fruitBasket.Average(kpv => kpv.Value);
-        Console.WriteLine($"\n Average Quantity : {AverageQuantity}");
-
 
         Console.ReadKey();
     }
