@@ -12,21 +12,28 @@ class Program
     static void Main(string[] args)
     {
 
-        HashSet<string> fruits = new HashSet<string>();
-        fruits.Add("Apple");
-        fruits.Add("Banana");
-        fruits.Add("Cherry");
+        HashSet<string> fruits = new HashSet<string> { "Apple", "Banana", "Cherry" };
 
-
-        // Trying to add a duplicate element
-        fruits.Add("Apple"); // This will not be added
-        fruits.Add("Apple"); 
-        fruits.Add("Apple");
-
-        foreach (var item in fruits)
+        if (fruits.Contains("Apple"))
         {
-            Console.WriteLine(item);
+            Console.WriteLine("Apple is in the HashSet");
         }
+        else
+        {
+            Console.WriteLine("Apple is not in the HashSet");
+        }
+
+
+
+        if (fruits.Contains("Orange"))
+        {
+            Console.WriteLine("Orange is in the HashSet");
+        }
+        else
+        {
+            Console.WriteLine("Orange is not in the HashSet");
+        }
+
 
         Console.ReadKey();
     }
