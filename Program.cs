@@ -13,26 +13,18 @@ class Program
     {
 
         HashSet<string> fruits = new HashSet<string> { "Apple", "Banana", "Cherry" };
+        Console.WriteLine("Hashset item count " + fruits.Count.ToString());
 
-        if (fruits.Contains("Apple"))
+        fruits.Remove("Banana");
+        Console.WriteLine("Hashset item count After Removing Banana =" + fruits.Count.ToString());
+
+        foreach (var item in fruits)
         {
-            Console.WriteLine("Apple is in the HashSet");
-        }
-        else
-        {
-            Console.WriteLine("Apple is not in the HashSet");
+            Console.WriteLine(item);
         }
 
-
-
-        if (fruits.Contains("Orange"))
-        {
-            Console.WriteLine("Orange is in the HashSet");
-        }
-        else
-        {
-            Console.WriteLine("Orange is not in the HashSet");
-        }
+        fruits.Clear();
+        Console.WriteLine("Hashset item count After Clear = " + fruits.Count.ToString());
 
 
         Console.ReadKey();
