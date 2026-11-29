@@ -14,14 +14,13 @@ class Program
         HashSet<int> set1 = new HashSet<int> { 1, 2, 3 };
         HashSet<int> set2 = new HashSet<int> { 3, 4, 5 };
 
-        set1.UnionWith(set2);
+        set1.IntersectWith(set2);
+        Console.WriteLine("Intersection Of Sets");
 
-        Console.WriteLine("Union Of Sets");
         foreach (var item in set1)
         {
             Console.WriteLine(item);
         }
-
 
         Console.ReadKey();
     }
