@@ -14,8 +14,8 @@ class Program
         HashSet<int> set1 = new HashSet<int> { 1, 2, 3 };
         HashSet<int> set2 = new HashSet<int> { 3, 4, 5 };
 
-        set1.IntersectWith(set2);
-        Console.WriteLine("Intersection Of Sets");
+        set1.ExceptWith(set2);
+        Console.WriteLine("Difference  Of Sets(set1 - set2)");
 
         foreach (var item in set1)
         {
