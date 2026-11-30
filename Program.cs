@@ -11,29 +11,29 @@ class Program
 
     static void Main(string[] args)
     {
-        HashSet<int> set1 = new HashSet<int> { 1, 2, 3 };
-        HashSet<int> set2 = new HashSet<int> { 1, 2, 3 };
-        HashSet<int> set3 = new HashSet<int> { 3, 4, 5 };
+        var sortedList = new SortedList<string, int>();
+        sortedList.Add("Banana", 5);
+        sortedList.Add("Orange", 3);
+        sortedList.Add("Apple", 3);
+        sortedList.Add("Dragon Fruit", 2);
+
+        Console.WriteLine("Quantiy of apple: " + sortedList["Apple"]);
+        Console.WriteLine("\n Iteration SortedList Elements:");
+
+        foreach (var item in sortedList)
+        {
+            Console.WriteLine($"Key: {item.Key}, value: {item.Value}");
+        }
 
 
-        Console.WriteLine("se1 equal set2 : " + set1.SetEquals(set2));
-        Console.WriteLine("se1 equal set2 : " + set1.SetEquals(set3));
+        sortedList.Remove("Apple");
+        Console.WriteLine("\n Iteration SortedList Elements:");
 
-        HashSet<int> set4 = new HashSet<int> { 1, 2 };
-        HashSet<int> set5 = new HashSet<int> { 1, 2, 3, 4, 5 };
+        foreach (var item in sortedList)
+        {
+            Console.WriteLine($"Key: {item.Key}, value: {item.Value}");
+        }
 
-        Console.WriteLine("se4 Is subset set5 : " + set4.IsSubsetOf(set5));
-        Console.WriteLine("se5 Is subset set4 : " + set5.IsSubsetOf(set4));
-
-        Console.WriteLine("se4 Is superset of set5 : " + set4.IsSupersetOf(set5));
-        Console.WriteLine("se5 Is superset set4 : " + set5.IsSupersetOf(set4));
-
-        HashSet<int> set6 = new HashSet<int> { 1, 2, 3 };
-        HashSet<int> set7 = new HashSet<int> { 3, 4, 5 };
-        HashSet<int> set8 = new HashSet<int> { 6, 7, 8 };
-
-        Console.WriteLine("set6 Is overlaps set7 : " + set6.Overlaps(set7));
-        Console.WriteLine("se6 Is overlaps set8 : " + set6.IsSubsetOf(set8));
 
         Console.ReadKey();
     }
