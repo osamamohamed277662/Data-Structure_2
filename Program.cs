@@ -11,27 +11,41 @@ class Program
 
     static void Main(string[] args)
     {
-        var sortedList = new SortedList<string, int>();
-        sortedList.Add("Banana", 5);
-        sortedList.Add("Orange", 3);
-        sortedList.Add("Apple", 3);
-        sortedList.Add("Dragon Fruit", 2);
-
-        Console.WriteLine("Quantiy of apple: " + sortedList["Apple"]);
-        Console.WriteLine("\n Iteration SortedList Elements:");
-
-        foreach (var item in sortedList)
+        SortedList<int, string> sortedList = new SortedList<int, string>()
         {
-            Console.WriteLine($"Key: {item.Key}, value: {item.Value}");
+            {1,"One" },
+            {3,"Three" },
+            {2,"Two" },
+            {4,"four" }
+        };
+
+        var querryExpressionSyntax = from kvp in sortedList
+                                     where kvp.Key > 1
+                                     select kvp;
+
+        Console.WriteLine("Query Expression Syntax Results:");
+
+        foreach (var item in querryExpressionSyntax)
+        {
+            Console.WriteLine($"{item.Key}:{item.Value}");
         }
 
 
-        sortedList.Remove("Apple");
-        Console.WriteLine("\n Iteration SortedList Elements:");
-
-        foreach (var item in sortedList)
+        var methodSyntax = sortedList.Where(kpv => kpv.Key > 1);
+        Console.WriteLine("\nMethod Syntax Results:");
+        foreach (var item in methodSyntax)
         {
-            Console.WriteLine($"Key: {item.Key}, value: {item.Value}");
+            Console.WriteLine($"{item.Key}:{item.Value}");
+        }
+
+
+        int specificvalue = 2;
+        var filteredByKey = sortedList.Where(kpv => kpv.Key > specificvalue);
+        Console.WriteLine($"\nEntries with keys greater than {specificvalue}:");
+
+        foreach (var item in filteredByKey)
+        {
+            Console.WriteLine($"{item.Key}:{item.Value}");
         }
 
 
