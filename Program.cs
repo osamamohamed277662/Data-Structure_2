@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Configuration;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -12,37 +13,44 @@ class Program
 
     static void Main(string[] args)
     {
-        SortedSet<int> sortedSet = new SortedSet<int>();
+
+        SortedSet<int> sortedSet = new SortedSet<int>() { 1, 2, 3, 4, 5 };
 
 
-        sortedSet.Add(5);
-        sortedSet.Add(2);
-        sortedSet.Add(8);
-        sortedSet.Add(3);
-
-        foreach (var item in sortedSet)
+        var filteredSet = sortedSet.Where(kpv => kpv > 2);
+        Console.WriteLine("Filtered Set:");
+        foreach (var item in filteredSet)
         {
-            Console.WriteLine(item);
+            Console.Write(item + " ");
+        }
 
+        Console.WriteLine();
+
+        var sumset = sortedSet.Sum();
+        Console.WriteLine("Sum of all elements: " + sumset);
+
+        var maxset = sortedSet.Max();
+        var minset = sortedSet.Min();
+
+        Console.WriteLine("Maximum element: " + maxset);
+        Console.WriteLine("Minimum element: " + minset);
+
+        var descendingSet = sortedSet.OrderByDescending(x => x);
+        foreach (var item in descendingSet)
+        {
+            Console.Write(item + " ");
         }
 
 
-        int target = 3;
-        if (sortedSet.Contains(target))     
+
+        SortedSet<int> numbers = new SortedSet<int>() { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+
+        var evenNumberSquared = numbers.Where(x => x % 2 == 0).Select(x => x * x);
+        Console.WriteLine("\nSquares of even numbers:");
+        foreach (var item in evenNumberSquared)
         {
-            Console.WriteLine($"Element {target} exists in the SortedSet.");
-
+            Console.Write(item + " ");
         }
-
-        sortedSet.Remove(2);
-        Console.WriteLine("SortedSet elements after removal:");
-        foreach (var item in sortedSet)
-        {
-            Console.WriteLine(item);
-
-        }
-
-
 
 
         Console.ReadKey();
