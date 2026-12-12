@@ -13,31 +13,38 @@ class Program
 
     static void Main(string[] args)
     {
-        SortedDictionary<string, int> sortedDict = new SortedDictionary<string, int>();
-        sortedDict.Add("apple", 10);
-        sortedDict.Add("banana", 20);
-        sortedDict.Add("orange", 15);
+        ArrayList arrList = new ArrayList();
 
+        arrList.Add(10);
+        arrList.Add(20);
+        arrList.Add(30);
 
-        foreach (var item in sortedDict)
+        foreach (var item in arrList)
         {
-            Console.WriteLine($"Key: {item.Key}, value: {item.Value}");
+            Console.WriteLine(item);
         }
 
-        Console.WriteLine("\nAccessing values by key:");
-        Console.WriteLine($"Value of 'apple' {sortedDict["apple"]}");
-        Console.WriteLine($"Value of 'orange': {sortedDict["orange"]}");
+        arrList.Remove(20);
+        Console.WriteLine("\nAfter removing an element:");
 
-        Console.WriteLine("\nChecking if a key exists:");
-        Console.WriteLine($"Contains 'banana': {sortedDict.ContainsKey("banana")}");
-        Console.WriteLine($"Contains 'grape': {sortedDict.ContainsKey("grape")}");
-
-        sortedDict.Remove("banana");
-        Console.WriteLine("\nContents of the SortedDictionary after removal:");
-        foreach (var kvp in sortedDict)
+        foreach (var item in arrList)
         {
-            Console.WriteLine($"Key: {kvp.Key}, Value: {kvp.Value}");
+            Console.WriteLine(item);
         }
+
+
+        ArrayList list = new ArrayList(); // Creating an ArrayList
+        list.Add(10); // Adding elements
+        list.Add("Hello");
+        list.Add(true);
+        Console.WriteLine("Total elements in ArrayList: " + list.Count);
+
+        for (int i = 0; i < list.Count; i++)
+        {
+            Console.WriteLine("Index " + i + ": " + list[i]);
+
+        }
+
 
         Console.ReadKey();
     }
